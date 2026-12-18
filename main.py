@@ -1,29 +1,25 @@
-"""Self-incriminating bug-report subject line, written to /output/entry.txt."""
+"""The text a houseplant sends after a week without water (max 160 chars)."""
 
 import os
 
-SUBJECT = (
-    "[CRITICAL] App deleted my thesis after I clicked 'clean up "
-    "everything' twice — please restore it from the backup I also "
-    "deleted to save space"
+DAYS_DRY = 7
+TEXT = (
+    f"day {DAYS_DRY} without water. i've updated my will: the good "
+    "sunlight goes to the fern. the cactus sends regards; he's "
+    "thriving, which feels personal."
 )
 
 
-def check(subject):
-    words = subject.split()
-    assert subject == subject.strip()
-    assert 1 <= len(subject) <= 200, len(subject)
-    assert len(words) >= 8, "too terse to confess anything"
-    return subject
+def send(text):
+    if not 1 <= len(text) <= 160:
+        raise SystemExit(f"over the 160-char cap: {len(text)}")
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text + "\n")
+    print(len(text), text)
 
 
-def main():
-    line = check(SUBJECT)
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(line + "\n")
-    print(len(line), line)
-
-
-main()
+if __name__ == "__main__":
+    send(TEXT)
