@@ -1,31 +1,27 @@
-"""One reply that ends any group-chat argument: 25 words or fewer."""
+"""A house cat's formal one-line resignation: at most 25 words, 200 chars."""
 
 import os
 
-REPLY = (
-    "Screenshot taken. Mom gets this thread with zero context in "
-    "3, 2, 1 — unless everyone suddenly remembers how to act normal."
+LETTER = (
+    "Effective immediately, I resign, waiving my two weeks' notice: "
+    "the 6 a.m. yowling was overtime and the dog just got promoted "
+    "over me."
 )
-MAX_WORDS = 25
-MAX_CHARS = 280
 
 
-def validate(text):
-    words = text.replace("—", " ").split()
-    if len(words) > MAX_WORDS:
-        raise ValueError(f"{len(words)} words, cap is {MAX_WORDS}")
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(f"{len(text)} chars, cap is {MAX_CHARS}")
-    return len(words)
+def word_count(text):
+    return len(text.split())
 
 
 def main():
-    count = validate(REPLY)
+    words = word_count(LETTER)
+    assert words <= 25, words
+    assert 1 <= len(LETTER) <= 200, len(LETTER)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(REPLY + "\n")
-    print(count, "words;", len(REPLY), "chars;", REPLY)
+        f.write(LETTER + "\n")
+    print(words, "words;", len(LETTER), "chars;", LETTER)
 
 
 if __name__ == "__main__":
