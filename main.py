@@ -1,25 +1,28 @@
-"""The text a houseplant sends after a week without water (max 160 chars)."""
+"""Your Wi-Fi router finally confesses, in one line (max 280 chars)."""
 
 import os
 
-DAYS_DRY = 7
-TEXT = (
-    f"day {DAYS_DRY} without water. i've updated my will: the good "
-    "sunlight goes to the fern. the cactus sends regards; he's "
-    "thriving, which feels personal."
+CONFESSION = (
+    "I don't die at 9pm because I'm broken. I die because that's when "
+    "your ex's smart TV, which you never unpaired, starts streaming "
+    "in 4K from across town. Unpair her, coward."
 )
 
 
-def send(text):
-    if not 1 <= len(text) <= 160:
-        raise SystemExit(f"over the 160-char cap: {len(text)}")
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text + "\n")
-    print(len(text), text)
+class Router:
+    def __init__(self, line, cap=280):
+        self.line = line
+        self.cap = cap
+
+    def confess(self):
+        assert "\n" not in self.line
+        assert 1 <= len(self.line) <= self.cap, len(self.line)
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(self.line + "\n")
+        print(len(self.line), self.line)
 
 
 if __name__ == "__main__":
-    send(TEXT)
+    Router(CONFESSION).confess()
