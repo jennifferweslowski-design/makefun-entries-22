@@ -1,21 +1,29 @@
-"""Worst advice ever followed, confessed in one line (max 140 chars)."""
+"""Self-incriminating bug-report subject line, written to /output/entry.txt."""
 
 import os
-from pathlib import Path
 
-ADVICE = "'Nobody reads the slides, just wing it'"
-COST = "the CEO read all 40 aloud to the board, including my note: 'pray nobody reads this.'"
-LINE = f"{ADVICE} — {COST}"
-
-
-def emit(text):
-    if len(text) > 140 or "\n" in text:
-        raise ValueError(f"line breaks the gate: {len(text)} chars")
-    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(text + "\n", encoding="utf-8")
-    return len(text)
+SUBJECT = (
+    "[CRITICAL] App deleted my thesis after I clicked 'clean up "
+    "everything' twice — please restore it from the backup I also "
+    "deleted to save space"
+)
 
 
-if __name__ == "__main__":
-    print(emit(LINE), LINE)
+def check(subject):
+    words = subject.split()
+    assert subject == subject.strip()
+    assert 1 <= len(subject) <= 200, len(subject)
+    assert len(words) >= 8, "too terse to confess anything"
+    return subject
+
+
+def main():
+    line = check(SUBJECT)
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+    print(len(line), line)
+
+
+main()
