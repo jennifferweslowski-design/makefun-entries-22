@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ember Duel — a card battler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="table">
+  <section id="title-screen" class="screen">
+    <div class="title-suits">♠ ♥ ♦ ♣</div>
+    <h1>EMBER DUEL</h1>
+    <p class="tagline">A one-on-one card battler against the Ember Warden.</p>
+    <div class="rules">
+      <p><b>♠ Spades strike</b> for their value. <b>♣ Clubs guard</b> with block.
+         <b>♥ Hearts mend</b> your life. <b>♦ Diamonds surge</b>: gain energy and draw.</p>
+      <p>You get 3 energy each turn. Cards cost 1–3 by rank. Block fades at
+         the start of your next turn. First duelist to fall loses — bring
+         the Warden's 30 life to zero before yours runs out.</p>
+      <p class="keys">Mouse: click a card to play it. Keyboard: 1–7 play, Enter ends turn.</p>
+    </div>
+    <button id="start-btn" class="big-btn">Begin the duel</button>
+  </section>
+
+  <section id="game-screen" class="screen hidden">
+    <header id="warden-bar" class="duelist-bar">
+      <div class="duelist-name">🔥 The Ember Warden</div>
+      <div class="hp-wrap"><div id="warden-hp-fill" class="hp-fill"></div>
+        <span id="warden-hp-text" class="hp-text"></span></div>
+      <div id="warden-block" class="block-badge"></div>
+      <div id="round-label" class="round-label"></div>
+    </header>
+    <div id="warden-hand" class="hand opponent"></div>
+    <div id="arena">
+      <div id="last-played"></div>
+      <div id="log"></div>
+    </div>
+    <div id="player-hand" class="hand player"></div>
+    <footer id="player-bar" class="duelist-bar">
+      <div class="duelist-name">🃏 You</div>
+      <div class="hp-wrap"><div id="player-hp-fill" class="hp-fill"></div>
+        <span id="player-hp-text" class="hp-text"></span></div>
+      <div id="player-block" class="block-badge"></div>
+      <div id="energy" class="energy"></div>
+      <button id="end-turn-btn" class="big-btn small">End turn ⏎</button>
+    </footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div id="end-suits" class="title-suits">♠ ♥ ♦ ♣</div>
+    <h1 id="end-title">Victory</h1>
+    <p id="end-text" class="tagline"></p>
+    <p id="end-stats" class="rules"></p>
+    <button id="again-btn" class="big-btn">Duel again</button>
+  </section>
+</main>
+<script src="cards.js"></script>
+<script src="duel.js"></script>
+</body>
+</html>
