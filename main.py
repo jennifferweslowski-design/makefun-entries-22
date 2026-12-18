@@ -1,23 +1,21 @@
-"""Cat's out-of-office auto-reply: one line to /output/entry.txt."""
+"""Worst advice ever followed, confessed in one line (max 140 chars)."""
 
 import os
+from pathlib import Path
 
-LINE = (
-    "Out of office until Monday. I am covering for my human: all "
-    "meetings cancelled, all boxes mine, and urgent mail gets a "
-    "3 a.m. reply typed by sitting on the keyboard."
-)
-CAP = 200
+ADVICE = "'Nobody reads the slides, just wing it'"
+COST = "the CEO read all 40 aloud to the board, including my note: 'pray nobody reads this.'"
+LINE = f"{ADVICE} — {COST}"
 
 
-def main():
-    assert 1 <= len(LINE) <= CAP, len(LINE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(len(LINE), LINE)
+def emit(text):
+    if len(text) > 140 or "\n" in text:
+        raise ValueError(f"line breaks the gate: {len(text)} chars")
+    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(text + "\n", encoding="utf-8")
+    return len(text)
 
 
 if __name__ == "__main__":
-    main()
+    print(emit(LINE), LINE)
